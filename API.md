@@ -67,7 +67,7 @@ The main operations are:
 
 All API requests need to provide a `key` for authorization.
 
-## Queue retrieval
+### Queue retrieval
 
 The first point is identical for all analysis or indexing processes and can therefore have a completely unified API. We propose the following REST-like API:
 
@@ -93,7 +93,7 @@ The response consists of two parts, `meta` and `data`. The `meta` section contai
 
 As can be seen, the definition of dependencies to determine what items are ready to be processed by a given queue is handled at the central server, and analysis components only need to specify their queue ID.
 
-## Input data retrieval
+### Input data retrieval
 
 Analysis components need input data to work on, at the very least the URI of the original content. There are two main cases: components that need some (item-level) metadata, such as the content URI, the list of relevant entities, etc., and components that need a more complete view of the document including fine-grained output from previous processes, etc. The latter will receive the complete CAS representation of the item, serialized as XMI, whereas the former will receive only select metadata in JSON format that is easier to use for non-UIMA components.
 
@@ -120,7 +120,7 @@ There are two special fields:
 
 Note: UIMA components will not need to individually use this API, given that they will be executed within the project’s central UIMA environment.
 
-## Analysis result upload
+### Analysis result upload
 
 The upload of analysis results is quite dependent on the specific output of the analysis component, and we aim to allow components to return their results in a “natural” representation, with little adaptation and integration burden for component developers. Specific server-side modules then take care to convert that information into a UIMA compatible representation and merge it into the existing CAS for that content item. The result format should be JSON.
 
@@ -157,7 +157,7 @@ POST params (x-www-form-urlencoded):
 Response:
 only a `meta` section is returned to indicate successful completion or errors.
 
-## Meta response
+### Meta response
 
 All API calls respond with a `meta` section, in addition to a possible `data` section. This section includes status codes, as well as textual messages for debugging. HTTP return codes are used in addition to the status codes in the JSON message.
 
