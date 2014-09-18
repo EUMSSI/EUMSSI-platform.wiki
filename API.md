@@ -65,17 +65,22 @@ The main operations are:
 2. retrieving input information for the analysis
 3. uploading the analysis output
 
+All API requests need to provide a `key` for authorization.
+
 ## Queue retrieval
 
 The first point is identical for all analysis or indexing processes and can therefore have a completely unified API. We propose the following REST-like API:
 
 Request:
 
-`GET http://<server>/queue/pending?queue_id=<queue_id>`
+`GET http://<server>/queue/pending?key=<api_key>&queueId=<queue ID>`
 
-Response (JSON):
+Response (JSON) **_(only limited metadata is returned so far)_**:
+
+The response consists of two parts, `meta` and `data`. The `meta` section contains information about the request, such as possible error codes, etc., whereas the `data` section contains the actual response. Shown below is the `data` section, the `meta` section is documented separately as it is common to all API calls.
+
 ```
-{
+'data': {
   'queue_id': QUEUE_ID,
   'timestamp': REQUEST_TIMESTAMP,
   'items': [
@@ -94,11 +99,11 @@ Analysis components need input data to work on, at the very least the URI of the
 
 Request (metadata):
 
-`GET http://<server>/item/meta?content_id=<content_id>&fields=<field1>,<field2>,...`
+`GET http://<server>/item/meta?key=<api_key>&content_id=<content_id>&fields=<field1>,<field2>,...`
 
 Response (JSON):
 ```
-{
+'data': {
   'content_id': CONTENT_ID,
   'timestamp': REQUEST_TIMESTAMP,
   'meta': {
@@ -125,9 +130,16 @@ We only outline the common part of the API, whereas the details will need to be 
 
 Request:
 
-`POST http://<server>/queue/results?queue_id=<queue_id>`
+`POST http://<server>/queue/results`
 
-POST body:
+POST params (x-www-form-urlencoded):
+
+**queueId**: `<queue id>`
+
+**key**: `<API key>`
+
+**data**:
+
 ```
 [
   {
@@ -141,3 +153,23 @@ POST body:
   ...
 ]
 ```
+
+Response:
+only a `meta` section is returned to indicate successful completion or errors.
+
+## Meta response
+
+All API calls respond with a `meta` section, in addition to a possible `data` section. This section includes status codes, as well as textual messages for debugging. HTTP return codes are used in addition to the status codes in the JSON message.
+
+NOTE: do not rely on the textual message for automated error handling!
+
+Example:
+```
+'meta': {
+    "message": "Metadata retrieved successfully",
+    "code": "0",
+    "status": "ok"
+}
+```
+
+_TODO: document status codes_
