@@ -1,6 +1,14 @@
-# Component overview
+# Architecture and component overview
 
-The EUMSSI platform consists of several independent components that can be organized into the following categories:
+## Architecture overview
+
+The EUMSSI platform functions as a set of loosely coupled components that only interact through a common data backend (MongoDB) that ensures that the system state is persisted and can be robustly recovered after failures of individual components or even the whole platform (including hardware failures).
+
+All components run independently and can be seen as basically "stateless" in that they maintain only the information necessary for immediate execution. As such it should be possible to restart components without affecting the system, making it relatively easy to ensure the overall reliability of the platform.
+
+![architecture overview](images/architecture.png)
+
+The components that make up the EUMSSI platform can be organized into the following categories:
 
 * the MongoDB backend
 * crawlers (data sources)
