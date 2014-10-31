@@ -9,3 +9,5 @@ Sections:
 * [[Installation and setup|Installation]]
 * [[API documentation|API]]
 * [[Metadata schema and mappings|Metadata]]
+
+An early overview of the EUMSSI platform was presented at the Workshop on Open Infrastructures and Analysis Frameworks for HLT at COLING 2014 and can be found at the [ACL anthology](http://www.aclweb.org/anthology/W/W14/#5200) ([direct link to paper](http://www.aclweb.org/anthology/W/W14/W14-5212.pdf), [bibtex](http://www.aclweb.org/anthology/W/W14/W14-5212.bib), [workshop page](http://glicom.upf.edu/OIAF4HLT/)).

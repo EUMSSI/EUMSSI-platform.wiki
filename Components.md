@@ -8,6 +8,10 @@ All components run independently and can be seen as basically "stateless" in tha
 
 ![architecture overview](images/architecture.png)
 
+Seen from the point of view of communications and data flow, this can be represented as follows (with the active components on the left, and the document representation as maintained in MongoDB on the right):
+
+![data flow](images/dataflow.png)
+
 The components that make up the EUMSSI platform can be organized into the following categories:
 
 * the MongoDB backend
