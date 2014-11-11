@@ -41,6 +41,13 @@ Components that are part of the core platform can be found on [GitHub](https://g
 
 ## EumssiAPI
 
+The EUMSSI API abstracts away from the underlying storage (MongoDB and CAS data representation) to facilitate 
+
 ## Pipelines
 
-*still missing*
+Text processing as well as cross-layer integration and analysis is performed through UIMA pipelines that read an existing CAS representation of the document from the MongoDB backend, and write back a modified CAS with added annotations (and possibly layers/views) as well as extracted or "flattened" metadata that can be used by other components (e.g. a list of all detected entities in the document).
+
+## Indexing
+
+Indexing takes care of making the metadata (from the original source as well as automatically extracted) available to demonstrators and applications by mirroring the data on a Solr server that is accessible to those applications. It is performed using mongo-connector, leveraging built-in replication features of MongoDB for low-latency real time indexing of new (even partial) content, as well as content updates.
+
