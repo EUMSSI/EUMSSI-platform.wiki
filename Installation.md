@@ -67,6 +67,19 @@ Text processing and cross-layer integration are implemented as UIMA components. 
 1. generate `.jar` for all components by running `mvn clean package` from the `uima-pipelines` root directory.
 2. launch each pipeline by running `java -jar <pipeline_name>/target/<pipeline_name>-with-dependencies.jar`
 
+### Indexing
+
+#### Preparation
+1. enable replication on MongoDB if necessary
+ 1. add `replSet=rsEumssi` to `/etc/mongod.conf`, restart mongod service
+ 2. from the mongo shell execute `rs.initiate()`
+ 3. in case of problems run rs.initiate with an explicit host definition
+2. launch solr server with the configuration found in `indexing/solr` (and ensure that it always runs)
+3. `virtualenv; . bin/activate; pip -r requirements.txt`
+
+#### Running
+1. execute `./run_connector`
+
 ## Future work
 
 The EUMSSI platform does not yet have a unified way to deploy, monitor and restart components (either for initial deployment or in case of failures).
