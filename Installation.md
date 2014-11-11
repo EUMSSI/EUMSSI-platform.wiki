@@ -78,7 +78,12 @@ Text processing and cross-layer integration are implemented as UIMA components. 
 3. `virtualenv; . bin/activate; pip -r requirements.txt`
 
 #### Running
-1. execute `./run_connector`
+1. execute `./sync_content_items` (this just starts `mongo-connector` with appropriate arguments, and needs to run continuously)
+2. in case of problems, perform a full resync
+ 1. stop `mongo-connector` (= `sync_content_items`)
+ 2. delete data from Solr
+ 3. delete `indexing/config.txt`
+ 4. run `mongo-connector` (= `sync_content_items`)
 
 ## Future work
 
