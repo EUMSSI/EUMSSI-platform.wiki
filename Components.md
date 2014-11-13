@@ -30,18 +30,28 @@ Components that are part of the core platform can be found on [GitHub](https://g
 
 ## Crawlers
 
-* DW-Solr-import
-* twitter-import
-* twitter
+Crawlers make external data sources available to the platform. Some crawler components are run only once to import existing datasets, whereas others feed continuously into the platform.
+
+The following crawlers are currently integrated in the EUMSSI platform:
+* DW-Solr-import (import existing DW articles and videos)
+* twitter-import (import existing dump of externally collected tweets)
+* twitter (Twitter streaming client)
+
+Other crawlers are already functional but are not yet fully integrated, including Youtube videos as well as news sources such as the Guardian.
 
 ## Preprocess
 
+Preprocessing takes original metadata from the different sources and transforms it into a unified representation with a common metadata vocabulary. At this point there is an independent converter for each source format, but we are working on unifying them, creating a common format independent core.
+
+Source formats:
 * DW-video
 * twitter-api-1.1
 
+Other converters are still being developed.
+
 ## EumssiAPI
 
-The EUMSSI API abstracts away from the underlying storage (MongoDB and CAS data representation) to facilitate 
+The EUMSSI API abstracts away from the underlying storage (MongoDB and CAS data representation) to facilitate access for external components such as video and audio processing. It acts as a light-weight layer that translates between the internal data structure and REST-like operations tailored to the needs of the components.
 
 ## Pipelines
 
