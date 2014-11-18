@@ -9,21 +9,22 @@ The API for these can thus be seen as being MongoDB’s API, which has integrati
 
 * crawlers / feeds
  * create new document with randomly generated UUID,
- * `source_meta:original` reflecting the original metadata of the content item, as well as
- * source and `source_meta:format` fields
+ * `meta:original` reflecting the original metadata of the content item, as well as
+ * source and `meta:original_format` fields
 * meta extraction
- * read `source_meta:original`
- * add fields `source_meta:eumssi` and `cas:{xmi,binary,json}` to document
+ * read `meta:original`
+ * add fields `meta:source` and `cas:{xmi,binary,json}` to document
 
 These components work on the following document structure within MongoDB:
 ```
 {
   "content_id" : UUID,
   "source" : SOURCE,
-  "source_meta" : {
-    "format" : SOURCE_FORMAT
+  "meta" : {
+    "original_format" : SOURCE_FORMAT
     "original" : ORIGINAL_SOURCE_METADATA,
-    "eumssi" : EUMSSI_SOURCE_METADATA
+    "source" : EUMSSI_SOURCE_METADATA,
+    "extracted" : METADATA_FROM_CAS
   },
   "cas" : {
     "xmi" : XMI_CAS,
@@ -39,7 +40,6 @@ These components work on the following document structure within MongoDB:
     }
     "available_data" : ["audio", "text", "ocr-output", ...]
   }
-  "extracted_meta" : METADATA_FROM_CAS
 }
 ```
 
@@ -120,7 +120,7 @@ Response (JSON):
 ```
 
 There are two special fields:
-* `*` returns the full `source_meta.eumssi` subtree
+* `*` returns the full `meta.source` subtree
 * `CAS` returns the serialized CAS in JSON format (work in progress...)
 
 Note: UIMA components will not need to individually use this API, given that they will be executed within the project’s central UIMA environment.
