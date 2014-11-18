@@ -20,13 +20,13 @@ becomes:
           {"a": 2, "b.c.d": 5, "e": [6, 7, 8]}
 
 The fields that are available follow the EUMSSI metadata vocabulary, with a prefix depending on provenance (prefixes and some field names may still change):
-* `source_meta.eumssi.*`: metadata provided by the original content source, e.g.
- * source_meta.eumssi.author
- * source_meta.eumssi.datePublished
- * source_meta.eumssi.headline
- * source_meta.eumssi.httpHigh
- * source_meta.eumssi.keywords
+* `meta.source.*`: metadata provided by the original content source, e.g.
+ * meta.source.author
+ * meta.source.datePublished
+ * meta.source.headline
+ * meta.source.httpHigh
+ * meta.source.keywords
  * ...
-* `extracted_meta.*`: metadata that was automatically extracted from the content through analysis processes
+* `meta.extracted.*`: metadata that was automatically extracted from the content through analysis processes
 
 Additionally the `_id` field is available, as well as the `source`.
