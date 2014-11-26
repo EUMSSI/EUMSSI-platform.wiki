@@ -73,7 +73,7 @@ Text processing and cross-layer integration are implemented as UIMA components. 
 1. enable replication on MongoDB if necessary
  1. add `replSet=rsEumssi` to `/etc/mongod.conf`, restart mongod service
  2. from the mongo shell execute `rs.initiate()`
- 3. in case of problems run rs.initiate with an explicit host definition
+ 3. in case of problems run rs.initiate with an explicit host definition, e.g. `rs.initiate({"_id":"rsEumssi","members":[{"_id":1,"host":"localhost:27017"}]})` (see [stackoverflow](http://stackoverflow.com/questions/19368875/getting-the-following-error-13279cant-find-self-in-the-replset-config-when-co))
 2. launch solr server with the configuration found in `indexing/solr` (and ensure that it always runs)
 3. `virtualenv; . bin/activate; pip -r requirements.txt`
 
