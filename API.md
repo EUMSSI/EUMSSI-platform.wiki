@@ -104,12 +104,12 @@ Analysis components need input data to work on, at the very least the URI of the
 
 Request (metadata):
 
-`GET http://<server>/item/meta?key=<api_key>&content_id=<content_id>&fields=<field1>,<field2>,...`
+`GET http://<server>/item/meta?key=<api_key>&itemId=<content_id>&fields=<field1>,<field2>,...`
 
 Response (JSON):
 ```
 'data': {
-  'content_id': CONTENT_ID,
+  'item_id': CONTENT_ID,
   'timestamp': REQUEST_TIMESTAMP,
   'meta': {
     <field1>: value,
