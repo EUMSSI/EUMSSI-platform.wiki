@@ -74,13 +74,15 @@ All API requests need to provide a `key` for authorization.
 
 ### Queue retrieval
 
-The first point is identical for all analysis or indexing processes and can therefore have a completely unified API. We propose the following REST-like API:
+The first point is identical for all analysis or indexing processes and can therefore have a completely unified API. We use the following REST-like API:
 
 Request:
 
-`GET http://<server>/queue/pending?key=<api_key>&queueId=<queue ID>`
+`GET http://<server>/queue/pending?key=<api_key>&queueId=<queue ID>&filters=<filters>`
 
-Response (JSON) **_(only limited metadata is returned so far)_**:
+where the optional parameter `filters` can contain additional user-defined filters in MongoDB JSON syntax, e.g. `filters={"meta.source.inLanguage":"fr"}` to only retrieve items in French.
+
+Response (JSON):
 
 The response consists of two parts, `meta` and `data`. The `meta` section contains information about the request, such as possible error codes, etc., whereas the `data` section contains the actual response. Shown below is the `data` section, the `meta` section is documented separately as it is common to all API calls.
 
