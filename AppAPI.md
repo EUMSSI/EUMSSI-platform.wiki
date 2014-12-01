@@ -30,3 +30,10 @@ The fields that are available follow the EUMSSI metadata vocabulary, with a pref
 * `meta.extracted.*`: metadata that was automatically extracted from the content through analysis processes
 
 Additionally the `_id` field is available, as well as the `source`.
+
+The available fields are documented in the [[Metadata mapping section|Metadata]].
+
+## Examples
+
+Here you find a small selection of queries that can be performed by client apps using the EUMSSI Solr server:
+
