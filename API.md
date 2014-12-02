@@ -179,4 +179,7 @@ Example:
 }
 ```
 
-_TODO: document status codes_
+The status codes are defined in the [JSONMeta](https://github.com/EUMSSI/EUMSSI-platform/blob/master/EumssiApi/src/main/java/eu/eumssi/api/json/JSONMeta.java) class.
+
+(_TODO: properly document status codes_)
+
