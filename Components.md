@@ -41,7 +41,7 @@ Other crawlers are already functional but are not yet fully integrated, includin
 
 ## Preprocess
 
-Preprocessing takes original metadata from the different sources and transforms it into a unified representation with a common metadata vocabulary. At this point there is an independent converter for each source format, but we are working on unifying them, creating a common format independent core.
+Preprocessing takes original metadata from the different sources and transforms it into a unified representation with a common metadata vocabulary. All preprocessors share a common core, represented by the EumssiConverter class, so that each converter only needs to define the needed field mappings and possible transformations to be applied to the data (such as date or language code normalization).
 
 Source formats:
 * DW-video
