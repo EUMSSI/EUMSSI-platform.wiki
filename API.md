@@ -121,9 +121,11 @@ Response (JSON):
 }
 ```
 
-There are two special fields:
-* `*` returns the full `meta.source` subtree
-* `CAS` returns the serialized CAS in JSON format (work in progress...)
+Values for the `fields` parameter:
+* `*` returns the full document structure from MongoDB
+* anything else can be a field or a subtree prefix
+ * e.g. `meta.source.httpHigh` to retrieve the high quality video URL
+ * `meta.source` (or `meta.source.*`) to retrieve the full source metadata subtree
 
 Note: UIMA components will not need to individually use this API, given that they will be executed within the project’s central UIMA environment.
 
