@@ -10,7 +10,7 @@ The API for these can thus be seen as being MongoDB’s API, which has integrati
 * crawlers / feeds
  * create new document with randomly generated UUID,
  * `meta:original` reflecting the original metadata of the content item, as well as
- * source and `meta:original_format` fields
+ * `source` and `meta:original_format` fields
 * meta extraction
  * read `meta:original`
  * add fields `meta:source` and `cas:{xmi,binary,json}` to document
