@@ -188,3 +188,7 @@ The status codes are defined in the [JSONMeta](https://github.com/EUMSSI/EUMSSI-
 
 (_TODO: properly document status codes_)
 
+## Feedback API
+The EUMSSI platform provides two APIs for collecting feedback, `/feedback/report` for manually entered feedback such as bug reports or suggestions, and `/feedback/action` to record user interactions with the system (e.g. for recommendation, personalization, etc.).
+
+(_TODO: properly document feedback APIs_)
