@@ -33,21 +33,16 @@ Components that are part of the core platform can be found on [GitHub](https://g
 Crawlers make external data sources available to the platform. Some crawler components are run only once to import existing datasets, whereas others feed continuously into the platform.
 
 The following crawlers are currently integrated in the EUMSSI platform:
-* DW-Solr-import (import existing DW articles and videos)
-* twitter-import (import existing dump of externally collected tweets)
 * twitter (Twitter streaming client)
-
-Other crawlers are already functional but are not yet fully integrated, including Youtube videos as well as news sources such as the Guardian.
+* Deutsche Welle (API client for DW content)
+* News (crawler for a variety of newspapers, e.g. El Pais, Die Zeit, Le Monde, The Guardian, ...)
+* Youtube (crawler for Youtube content, by keywords and specific channels)
 
 ## Preprocess
 
 Preprocessing takes original metadata from the different sources and transforms it into a unified representation with a common metadata vocabulary. All preprocessors share a common core, represented by the EumssiConverter class, so that each converter only needs to define the needed field mappings and possible transformations to be applied to the data (such as date or language code normalization).
 
-Source formats:
-* DW-video
-* twitter-api-1.1
-
-Other converters are still being developed.
+Each source format has a specific converter, all of which can be found in the [preprocess](https://github.com/EUMSSI/EUMSSI-platform/tree/master/preprocess) folder.
 
 ## EumssiAPI
 
