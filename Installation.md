@@ -7,10 +7,10 @@
 The platform and its components need a Linux system (tested on Ubuntu >=13.10) with the following preinstalled software:
 
 * Python >= 2.6 with virtualenv
-* MongoDb (>= 2.6 for best performance)
-* Tomcat (tested on Tomcat 7)
+* MongoDb (>= 3.0)
+* Tomcat (tested on Tomcat 7 and 8)
 * Apache httpd as proxy to Tomcat webapps (for access control and URL rewriting)
-* Java >= 1.7
+* Java >= 1.7 (>= 1.8 for some UIMA pipelines)
 
 It is assumed that the server has a full checkout (clone) of the EUMSSI-platform repository.
 
@@ -36,11 +36,21 @@ The existing crawlers are written in Python and prepared to run in separate `vir
 Crawlers can either run continuously or be run manually for one-time imports of data dumps. Periodic data retrieval could be handled through `cron` jobs or similar, but at this point the preferred option is for the crawler itself to handle scheduling (e.g. by sleeping for appropriate delays when no more data is available).
 
 Continuous crawlers
-* twitter: Twitter streaming client
+* `twitter`: Twitter streaming client
+
+Periodic crawlers
+* `Youtube-Video`: get videos matching a list of keywords to follow.
+* `News-import`: get videos from various newspapers (needs separate MySQL database)
 
 One-time crawlers
-* twitter-import: import of Twitter data from JSON dump
-* DW-Solr-import: import dump of DW data from Solr server on local host (needs to be setup and running first)
+* `twitter-import`: import of Twitter data from JSON dump
+* `DW-import/news-fracking-import.py`: import of small DW "fracking" selection
+
+deprecated:
+* `DW-Solr-import`: import dump of DW data from Solr server on local host (needs to be setup and running first)
+* `DW-import/video-import`: import older DW data
+* `DW-import/news-import.py`: import May 2015 DW dump
+
 
 ### Preprocess
 
@@ -78,12 +88,12 @@ Text processing and cross-layer integration are implemented as UIMA components. 
 3. `virtualenv; . bin/activate; pip -r requirements.txt`
 
 #### Running
-1. execute `./sync_content_items` (this just starts `mongo-connector` with appropriate arguments, and needs to run continuously)
+1. execute `./sync_content_items`, `./sync_tweets` and `./sync_segments` (this just starts `mongo-connector` with appropriate arguments, and needs to run continuously)
 2. in case of problems, perform a full resync
- 1. stop `mongo-connector` (= `sync_content_items`)
- 2. delete data from Solr
- 3. delete `indexing/config.txt`
- 4. run `mongo-connector` (= `sync_content_items`)
+ 1. run `syncbg_all` to index to a new collection
+ 2. swap cores in Solr admin
+ 3. move `all.timestamp.XXX` to `all_timestamp`
+ 3. run `mongo-connector` (= `sync_content_items`)
 
 ## Future work
 
