@@ -54,7 +54,7 @@ deprecated:
 
 ### Preprocess
 
-Preprocessing components are in charge of converting the source metadata from different sources to the unified EUMSSI metadata format (see [Metadata]). These components, usually written in Python, query the DB for new content given a specific source format (e.g. `twitter-api-v1.1`) and create a `meta.source` field with the converted metadata. Additionally they can set appropriate flags in the `data_available` section of the document.
+Preprocessing components are in charge of converting the source metadata from different sources to the unified EUMSSI metadata format (see [Metadata]). These components, usually written in Python, query the DB for new content given a specific source format (e.g. `twitter-api-v1.1`) and create a `meta.source` field with the converted metadata. Additionally they can set appropriate flags in the `processing.available_data` section of the document.
 
 All preprocessing components run continuously, sleeping for some time when no more documents are available for conversion to avoid overloading the DB with queries. Deployment is similar to the continuously running crawlers, and detailed instructions can be found in each component's `README.md`.
 
@@ -88,12 +88,13 @@ Text processing and cross-layer integration are implemented as UIMA components. 
 3. `virtualenv; . bin/activate; pip -r requirements.txt`
 
 #### Running
-1. execute `./sync_content_items`, `./sync_tweets` and `./sync_segments` (this just starts `mongo-connector` with appropriate arguments, and needs to run continuously)
+1. execute `sync_all` (or `./sync_content_items`, `./sync_tweets` and `./sync_segments`) to start `mongo-connector` with appropriate arguments, and keep it running continuously
 2. in case of problems, perform a full resync
  1. run `syncbg_all` to index to a new collection
- 2. swap cores in Solr admin
- 3. move `all.timestamp.XXX` to `all_timestamp`
- 3. run `mongo-connector` (= `sync_content_items`)
+ 2. stop `sync_all` if running
+ 3. swap cores in Solr admin
+ 4. move `all.timestamp.XXX` to `all_timestamp`
+ 5. run `sync_all` to keep syncing to the newly swapped in core
 
 ## Future work
 
