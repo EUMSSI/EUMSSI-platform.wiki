@@ -4,5 +4,76 @@ This section documents the mappings of metadata onto the unified EUMSSI metadata
 
 The resulting fields (which are available to applications through Solr) are the following:
 
+## General fields:
 
+| Field | Comment / Format |
+| ----- | ---------------- |
+| _id | 
+| contentSearch | 
+| source | 
 
+## Segment fields:
+
+| Field | Comment / Format |
+| ----- | ---------------- |
+| parent_id | 
+| beginOffset | 
+| endOffset | 
+| segmentType | 
+
+## Metadata fields:
+
+| Section | Field | Comment / Format |
+| ------- | ----- | ---------------- |
+| **meta.extracted** | audio_transcript | 
+|  | text_nerl.dbpedia.City | 
+|  | text_nerl.dbpedia.Country | 
+|  | text_nerl.dbpedia.LOCATION | 
+|  | text_nerl.dbpedia.ORGANIZATION | 
+|  | text_nerl.dbpedia.PERSON | 
+|  | text_nerl.dbpedia.all | 
+|  | text_nerl.dbpedia.other | 
+|  | text_nerl.ner.LOCATION | 
+|  | text_nerl.ner.MISC | 
+|  | text_nerl.ner.ORGANIZATION | 
+|  | text_nerl.ner.PERSON | 
+|  | text_nerl.ner.all | 
+|  | text_polarity.discrete | 
+|  | text_polarity.numeric | 
+|  | video_ocr.best | 
+|  | video_persons.amalia | 
+| **meta.source** | author | 
+|  | category | 
+|  | contentLocation.0 | 
+|  | contentLocation.1 | 
+|  | datePublished | 
+|  | description | 
+|  | description_html | 
+|  | duration | 
+|  | hashtags | 
+|  | headline | 
+|  | headline_html | 
+|  | httpMedium | 
+|  | inLanguage | 
+|  | keywords | 
+|  | mediaurl | 
+|  | numberOfComments | 
+|  | numberOfFavorites | 
+|  | numberOfLikes | 
+|  | numberOfRating | 
+|  | numberOfViews | 
+|  | page | 
+|  | publisher | 
+|  | rating | 
+|  | rtspHigh | 
+|  | rtspLow | 
+|  | text | 
+|  | text_html | 
+|  | tweetId | 
+|  | type | 
+|  | url | 
+|  | urlMentions | 
+|  | userMentions | 
+|  | websiteUrl | 
+|  | websiteurl | 
+|  | youtubeVideoID | 
