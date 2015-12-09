@@ -24,7 +24,7 @@ The fields that are available follow the EUMSSI metadata vocabulary, with a pref
  * meta.source.author
  * meta.source.datePublished
  * meta.source.headline
- * meta.source.httpHigh
+ * meta.source.mediaurl
  * meta.source.keywords
  * ...
 * `meta.extracted.*`: metadata that was automatically extracted from the content through analysis processes
