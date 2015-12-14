@@ -41,6 +41,7 @@ Continuous crawlers
 Periodic crawlers
 * `Youtube-Video`: get videos matching a list of keywords to follow.
 * `News-import`: get videos from various newspapers (needs separate MySQL database)
+* `DW-api-video-crawler`: get videos from Deutsche Welle archives (using API access)
 
 One-time crawlers
 * `twitter-import`: import of Twitter data from JSON dump
