@@ -28,54 +28,47 @@ The resulting fields (which are available to applications through Solr) are the 
 | Section | Field | Comment / Format |
 | ------- | ----- | ---------------- |
 | **meta.extracted** | audio_transcript | full audio transcript (best hypothesis)
-|  | text_nerl.dbpedia.City | 
-|  | text_nerl.dbpedia.Country | 
-|  | text_nerl.dbpedia.LOCATION | 
-|  | text_nerl.dbpedia.ORGANIZATION | 
-|  | text_nerl.dbpedia.PERSON | 
-|  | text_nerl.dbpedia.all | 
-|  | text_nerl.dbpedia.other | 
-|  | text_nerl.ner.LOCATION | 
-|  | text_nerl.ner.MISC | 
-|  | text_nerl.ner.ORGANIZATION | 
-|  | text_nerl.ner.PERSON | 
-|  | text_nerl.ner.all | 
-|  | text_polarity.discrete | 
-|  | text_polarity.numeric | 
-|  | video_ocr.best | 
-|  | video_persons.amalia | 
-| **meta.source** | author | 
-|  | category | **???**
-|  | contentLocation.0 | 
-|  | contentLocation.1 | 
-|  | datePublished | 
-|  | description | 
-|  | description_html | 
-|  | duration | 
-|  | hashtags | 
-|  | headline | 
-|  | headline_html | 
-|  | httpMedium | 
-|  | inLanguage | 
-|  | keywords | 
-|  | mediaurl | 
-|  | numberOfComments | 
-|  | numberOfFavorites | 
-|  | numberOfLikes | 
-|  | numberOfRating | 
-|  | numberOfViews | 
-|  | page | 
-|  | publisher | 
-|  | rating | 
-|  | rtspHigh | **not used**
-|  | rtspLow | **not used**
-|  | text | 
-|  | text_html | 
-|  | tweetId | 
-|  | type | **not used?**
-|  | url | **???**
-|  | urlMentions | 
-|  | userMentions | 
-|  | websiteUrl | 
-|  | websiteurl | **should be websiteUrl**
-|  | youtubeVideoID | 
+|  | text_nerl.dbpedia.City | link to dbpedia (only cities)
+|  | text_nerl.dbpedia.Country | link to dbpedia (only countries)
+|  | text_nerl.dbpedia.LOCATION | link to dbpedia (location)
+|  | text_nerl.dbpedia.ORGANIZATION | link to dbpedia (organization)
+|  | text_nerl.dbpedia.PERSON | link to dbpedia (person)
+|  | text_nerl.dbpedia.all | link to dbpedia (all types)
+|  | text_nerl.dbpedia.other | link to dbpedia (doesn't match specific type category)
+|  | text_nerl.ner.LOCATION | Named Entity (location)
+|  | text_nerl.ner.MISC | Named Entity (miscellaneous)
+|  | text_nerl.ner.ORGANIZATION | Named Entity (organization)
+|  | text_nerl.ner.PERSON | Named Entity (person)
+|  | text_nerl.ner.all | Named Entity (all types)
+|  | text_polarity.discrete | opinion polarity (POSITIVE, NEGATIVE, NEUTRAL)
+|  | text_polarity.numeric | opinion polarity ( &lt;0 negative, 0 neutral, &gt;0 positive)
+|  | video_ocr.best | OCR transcript (best hypothesis)
+|  | video_persons.amalia | person recognition in Amalia.js format
+| **meta.source** | author | article/tweet author
+|  | contentLocation.0 | source location (e.g. or tweets), latitude
+|  | contentLocation.1 | source location (e.g. or tweets), longitude
+|  | datePublished | publication date
+|  | description | article/video description (text)
+|  | description_html | article/video description (original markup)
+|  | duration | content duration in milliseconds
+|  | hashtags | Twitter hashtags
+|  | headline | headline/title
+|  | headline_html | headline/title (original markup)
+|  | inLanguage | document language (ISO 3166-2, lowercase)
+|  | keywords | keywords / tags (provided by source)
+|  | mediaurl | video / audio file link (or Youtube embedded player link)
+|  | numberOfComments | number of comments (e.g. Youtube)
+|  | numberOfFavorites | number of favorites (e.g. Youtube)
+|  | numberOfLikes | number of likes (e.g. Youtube)
+|  | numberOfRating | number of ratings (e.g. Youtube)
+|  | numberOfViews | number of views (e.g. Youtube)
+|  | page | full raw webpage
+|  | publisher | news publisher (e.g. Zeit, Guardian, ...)
+|  | rating | rating (e.g. Youtube)
+|  | text | article text
+|  | text_html | article text (original markup)
+|  | tweetId | Tweet ID
+|  | urlMentions | URLs mentioned (e.g. Twitter)
+|  | userMentions | users mentioned (e.g. Twitter)
+|  | websiteUrl | link to original document web site
+|  | youtubeVideoID | Youtube ID
