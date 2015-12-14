@@ -191,4 +191,22 @@ The status codes are defined in the [JSONMeta](https://github.com/EUMSSI/EUMSSI-
 ## Feedback API
 The EUMSSI platform provides two APIs for collecting feedback, `/feedback/report` for manually entered feedback such as bug reports or suggestions, and `/feedback/action` to record user interactions with the system (e.g. for recommendation, personalization, etc.).
 
-(_TODO: properly document feedback APIs_)
+A feedback service for reports (bugs or suggestions) is running on the API layer at `/feedback/report` with the following parameters:
+- `state`: the current system state, serialized in a way that makes it possible to reproduce
+- `comment`: a comment provided by the user describing the problem
+- `type`: the type of report, e.g. "bug" or "suggestion"
+- `user` (optional): the user reporting the problem
+
+Example:
+`http://<server>/EumssiApi/webapp/feedback/report?type=bug&comment=there%20is%20a%20problem&state={query:%22*:*%22}`
+
+An additional service is available for "actions", being any kind of user-related feedback to be used for personalization/recommendation, etc. This includes both explicit (e.g. likes) and implicit feedback (e.g. clicks, watches, ...).
+
+It's at `/feedback/action` with the following parameters:
+- `user`: the user initiating the action
+- `item`: the item (e.g. article or video) the action relates to
+- `type`: the type of action, e.g. "click", "watch", ...
+- `detail`: additional detail information (free form, e.g. for debugging)
+
+Example:
+`http://<server>/EumssiApi/webapp/feedback/action?type=like&user=eumssi_user&item=1b0a69fc-f621-46de-812a-1f00d772d758&detail=I%20really%20liked%20that%20video`
