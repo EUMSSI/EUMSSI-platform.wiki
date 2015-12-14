@@ -40,14 +40,14 @@ Here you find a small selection of queries that can be performed by client apps 
 ### Regular queries
 
 Tweets published in the last 10 minutes:
-http://eumssi.cloudapp.net/Solr_EUMSSI/content_items/select?q=%2Bsource%3ATwitter+%2Bmeta.source.datePublished%3A%5BNOW-10MINUTES+TO+*%5D&rows=100&wt=json&indent=true
+http://demo.eumssi.eu/Solr_EUMSSI/content_items/select?q=%2Bsource%3ATwitter+%2Bmeta.source.datePublished%3A%5BNOW-10MINUTES+TO+*%5D&rows=100&wt=json&indent=true
 
-Documents that have high quality video: http://eumssi.cloudapp.net/Solr_EUMSSI/content_items/select?q=meta.source.httpHigh%3A%5B*+TO+*%5D&wt=json&indent=true
+Documents that have high quality video: http://demo.eumssi.eu/Solr_EUMSSI/content_items/select?q=meta.source.httpHigh%3A%5B*+TO+*%5D&wt=json&indent=true
 
-Documents in Spanish that mention Merkel in the headline: http://eumssi.cloudapp.net/Solr_EUMSSI/content_items/select?q=meta.source.headline%3Amerkel&fq=meta.source.inLanguage%3Aes&wt=json&indent=true
+Documents in Spanish that mention Merkel in the headline: http://demo.eumssi.eu/Solr_EUMSSI/content_items/select?q=meta.source.headline%3Amerkel&fq=meta.source.inLanguage%3Aes&wt=json&indent=true
 
 ### Faceting
 Get the number of tweets per day for the year 2014 (from the Twitter-DW collection):
-http://eumssi.cloudapp.net/Solr_EUMSSI/content_items/select?q=source%3ATwitter-DW&rows=0&wt=json&indent=true&facet=true&facet.range=meta.source.datePublished&facet.range.gap=%2B1DAY&facet.range.start=2014-01-01T00:00:00Z&facet.range.end=2015-01-01T00:00:00Z
+http://demo.eumssi.eu/Solr_EUMSSI/content_items/select?q=source%3ATwitter-DW&rows=0&wt=json&indent=true&facet=true&facet.range=meta.source.datePublished&facet.range.gap=%2B1DAY&facet.range.start=2014-01-01T00:00:00Z&facet.range.end=2015-01-01T00:00:00Z
 
-Keywords that co-occur with "spain": http://eumssi.cloudapp.net/Solr_EUMSSI/content_items/select?q=meta.source.keywords:spain&facet.field=meta.source.keywords&facet=true&rows=0&wt=json&indent=true
+Keywords that co-occur with "spain": http://demo.eumssi.eu/Solr_EUMSSI/content_items/select?q=meta.source.keywords:spain&facet.field=meta.source.keywords&facet=true&rows=0&wt=json&indent=true
