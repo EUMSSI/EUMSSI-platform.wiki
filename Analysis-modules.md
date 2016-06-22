@@ -14,6 +14,12 @@ Below are the different analysis components that make use of the EUMSSI API to u
 - Dependencies (`processing.available_data`): `metadata`, `video`
 - Inputs: `meta.source.mediaurl`
 - Output format:
+
+Index terms and text to show at 2 levels - the whole document or individual shots:
+"text_to_index_shotlevel", "text_to_index_doclevel", "text_to_display_shotlevel", "text_to_display_doclevel"
+
+List of text detection: "VideoTextDetection"
+
 ```
 "video_ocr": {
     "text_to_index_shotlevel": [
