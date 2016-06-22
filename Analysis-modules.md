@@ -21,10 +21,16 @@ Below are the different analysis components that make use of the EUMSSI API to u
 - Name: `video_persons`
 - Dependencies (`processing.available_data`): `metadata`, `video`, `video_ocr`, `text_ocr-nerl`?
 - Inputs: `meta.source.mediaurl`, _some OCR and entity linking output (e.g.`processing.results.text_ocr-nerl`_, _entities from metadata (?)_
-- Output format:
+- Output format: 
+Person_Identification is list of people identified from either video, audio, or both. 
+Each person has an ID and associated attributes.
+If the person has name, "has_name" field is 1 and there is also a list of alternative names.
+If the person is visible, "appearing" field is 1 and there is a thumbnail + a list of temporal face segments.
+If the person speaks, "speaking" field is 1 and there is a list of temporal face segments.
+Field "dbpedia_uri" is inherited from text analysis of NEL.
 ```
 {
-    "Person_Identification": [
+    "Person_Identification": {
    	 "P_28":
    	 {
    		 "appearing": 1,
@@ -45,7 +51,9 @@ Below are the different analysis components that make use of the EUMSSI API to u
    		 "attribute": {"gender": [], "face_gender": [], "role": [], "speaker_gender": "M"},
    		 "has_name": 0,
    		 "audio_segments": [{"end_S": 253.96, "start_S": 251.82}],
-   		 "dbpedia_uri": [], "thumbnail_face_image_url": [], "speaking": 1
+   		 "dbpedia_uri": [], 
+                 "thumbnail_face_image_url": [], 
+                 "speaking": 1
    	 },
    	 "P_3":
    	 {
@@ -53,7 +61,8 @@ Below are the different analysis components that make use of the EUMSSI API to u
    		 "name": "Laura_Birling",
    		 "thumbnail_frame_extracted": [],
    		 "attribute": {"gender": [], "face_gender": [], "role": [], "speaker_gender": "F"},
-   		 "has_name": 1, "name_hypothesis": ["", "_Laura_Burling", "Laura_Bnrling", "Laura_Birting", "Laura_Blrling", "Laura_Birllng"],
+   		 "has_name": 1, 
+                 "name_hypothesis": ["", "_Laura_Burling", "Laura_Bnrling", "Laura_Birting", "Laura_Blrling", "Laura_Birllng"],
    		 "audio_segments": [{"end_S": 179.73, "start_S": 154.33}],
    		 "face_tracks": [{"end_S": 179.44, "start_S": 152.12}],
    		 "dbpedia_uri": [],
