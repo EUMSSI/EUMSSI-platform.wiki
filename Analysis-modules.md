@@ -14,7 +14,124 @@ Below are the different analysis components that make use of the EUMSSI API to u
 - Dependencies (`processing.available_data`): `metadata`, `video`
 - Inputs: `meta.source.mediaurl`
 - Output format:
-
+```
+"video_ocr": {
+    "text_to_index_shotlevel": [
+        {
+            "text": "Surgeon ngoodshape ngOOdShape ingOOdShape l 1gOOdShape ngoodsnape Suvgcon Fl OOdShape Dr. Bernhard Lukas Bornhard",
+            "shot_id": 22
+		},
+		{
+			"text": "Report Julia Richter Report. julia Rvpurt Re port",
+			"shot_id": 30
+		}
+	],
+	"text_to_index_doclevel": "Surgeon ngoodshape ngOOdShape ingOOdShape l 1gOOdShape ngoodsnape Suvgcon Fl OOdShape Dr. Bernhard Lukas Bornhard",
+	"text_to_display_doclevel": "Surgeon Dr. Bernhard Lukas",
+	"text_to_display_shotlevel": [
+		{
+			"text": "Surgeon Dr. Bernhard Lukas",
+			"shot_id": 22
+		}
+	],
+	"VideoTextDetection": [
+                {
+                  "mediaRelIncrTimePoint_HMSF": "00:01:52F14",
+                  "imgname": "frame_0000002814",
+                  "mediaIncrDuration_S": 6.72,
+                  "mediaRelIncrTimePoint": 2814,
+                  "mediaRelIncrTimePoint_S": 112.56,
+                  "Hypotheses": [
+                    {
+                      "count": 30,
+                      "text": "Surgeon",
+                      "score": 31.5836,
+                      "rank": 1
+                    },
+                    {
+                      "count": 24,
+                      "text": "ngoodshape Surgeon",
+                      "score": 30.8028,
+                      "rank": 2
+                    },
+                    {
+                      "count": 7,
+                      "text": "ngOOdShape Surgeon",
+                      "score": 13.8028,
+                      "rank": 3
+                    },
+                    {
+                      "count": 2,
+                      "text": "ingOOdShape Surgeon",
+                      "score": 10.0715,
+                      "rank": 4
+                    },
+                    {
+                      "count": 7,
+                      "text": "l 1gOOdShape Surgeon",
+                      "score": 9.49399,
+                      "rank": 5
+                    },
+                    {
+                      "count": 1,
+                      "text": "ngoodsnape Surgeon",
+                      "score": 7.7293,
+                      "rank": 6
+                    },
+                    {
+                      "count": 1,
+                      "text": "ngoodshape Suvgcon",
+                      "score": 6.62443,
+                      "rank": 7
+                    },
+                    {
+                      "count": 1,
+                      "text": "Fl OOdShape Surgeon",
+                      "score": 6.56631,
+                      "rank": 8
+                    }
+                  ],
+                  "Location": {
+                    "column": 79,
+                    "width": 484,
+                    "line": 577,
+                    "height": 48
+                  },
+                  "mediaIncrDuration": 168,
+                  "id": 8
+                },
+                {
+                  "mediaRelIncrTimePoint_HMSF": "00:01:52F14",
+                  "imgname": "frame_0000002814",
+                  "mediaIncrDuration_S": 6.72,
+                  "mediaIncrDuration": 168,
+                  "mediaRelIncrTimePoint_S": 112.56,
+                  "Hypotheses": [
+                    {
+                      "count": 88,
+                      "text": "Dr. Bernhard Lukas",
+                      "score": 95.6609,
+                      "rank": 1
+                    },
+                    {
+                      "count": 1,
+                      "text": "Dr. Bornhard Lukas",
+                      "score": 8.05242,
+                      "rank": 2
+                    }
+                  ],
+                  "Location": {
+                    "column": 425,
+                    "width": 323,
+                    "line": 547,
+                    "height": 34
+                  },
+                  "mediaRelIncrTimePoint": 2814,
+                  "id": 9
+                }
+              ]
+}
+```
 
 ### Person identification
 
