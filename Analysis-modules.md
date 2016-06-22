@@ -22,12 +22,12 @@ Below are the different analysis components that make use of the EUMSSI API to u
 - Dependencies (`processing.available_data`): `metadata`, `video`, `video_ocr`, `text_ocr-nerl`?
 - Inputs: `meta.source.mediaurl`, _some OCR and entity linking output (e.g.`processing.results.text_ocr-nerl`_, _entities from metadata (?)_
 - Output format: 
-Person_Identification is list of people identified from either video, audio, or both. 
-Each person has an ID and associated attributes.
-If the person has name, "has_name" field is 1 and there is also a list of alternative names.
-If the person is visible, "appearing" field is 1 and there is a thumbnail + a list of temporal face segments.
-If the person speaks, "speaking" field is 1 and there is a list of temporal face segments.
-Field "dbpedia_uri" is inherited from text analysis of NEL.
++ Person_Identification is list of people identified from either video, audio, or both. 
++ Each person has an ID and associated attributes.
++ If the person has name, "has_name" field is 1 and there is also a list of alternative names.
++ If the person is visible, "appearing" field is 1 and there is a thumbnail + a list of temporal face segments.
++ If the person speaks, "speaking" field is 1 and there is a list of temporal face segments.
++ Field "dbpedia_uri" is inherited from text analysis of NEL.
 ```
 {
     "Person_Identification": {
