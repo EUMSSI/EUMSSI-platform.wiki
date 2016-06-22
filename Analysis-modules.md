@@ -22,7 +22,47 @@ Below are the different analysis components that make use of the EUMSSI API to u
 - Dependencies (`processing.available_data`): `metadata`, `video`, `video_ocr`, `text_ocr-nerl`?
 - Inputs: `meta.source.mediaurl`, _some OCR and entity linking output (e.g.`processing.results.text_ocr-nerl`_, _entities from metadata (?)_
 - Output format:
-
+```
+{
+    "Person_Identification": [
+   	 "P_28":
+   	 {
+   		 "appearing": 1,
+   		 "name": "C0013",
+   		 "thumbnail_frame_extracted": 2954,
+   		 "attribute": {"gender": [], "face_gender": [], "role": [], "speaker_gender": []},
+   		 "has_name": 0,
+   		 "face_tracks": [{"end_S": 119.04, "start_S": 117.36}],
+   		 "dbpedia_uri": [],
+   		 "thumbnail_face_image_url": "http://demo.eumssi.eu/images/11413ef2-aaf0-124e-5eec-6714ac20d194/face_thumbnails/C0013.jpg",
+   		 "speaking": 0
+   	 },
+   	 "P_37":
+   	 {
+   		 "appearing": 0,
+   		 "name": "S26",
+   		 "thumbnail_frame_extracted": [],
+   		 "attribute": {"gender": [], "face_gender": [], "role": [], "speaker_gender": "M"},
+   		 "has_name": 0,
+   		 "audio_segments": [{"end_S": 253.96, "start_S": 251.82}],
+   		 "dbpedia_uri": [], "thumbnail_face_image_url": [], "speaking": 1
+   	 },
+   	 "P_3":
+   	 {
+   		 "appearing": 1,
+   		 "name": "Laura_Birling",
+   		 "thumbnail_frame_extracted": [],
+   		 "attribute": {"gender": [], "face_gender": [], "role": [], "speaker_gender": "F"},
+   		 "has_name": 1, "name_hypothesis": ["", "_Laura_Burling", "Laura_Bnrling", "Laura_Birting", "Laura_Blrling", "Laura_Birllng"],
+   		 "audio_segments": [{"end_S": 179.73, "start_S": 154.33}],
+   		 "face_tracks": [{"end_S": 179.44, "start_S": 152.12}],
+   		 "dbpedia_uri": [],
+   		 "thumbnail_face_image_url": "http://demo.eumssi.eu/images/11413ef2-aaf0-124e-5eec-6714ac20d194/face_thumbnails/Laura_Birling.jpg",
+   		 "speaking": 1
+   	 }
+    ]
+}
+```
 
 ### Shot detection
 
