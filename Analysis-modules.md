@@ -29,8 +29,30 @@ Below are the different analysis components that make use of the EUMSSI API to u
 - Name: `video_shots`
 - Dependencies (`processing.available_data`): `metadata`, `video`
 - Inputs: `meta.source.mediaurl`
-- Output format:
-
+- Output format: json object video_shots contains "ShotDetection", which is a list of all shot detections. Each detection contains shot id, start and end timestamp, start and end frame, and id of the keyframe. Keyframes are uploaded to http://demo.eumssi.eu/images/{item_id}/keyframes/keyframe%08d.jpg % (keyframe_id)
+```
+{
+    "video_shots":
+                "ShotDetection": [
+                {
+                  "end_FN": "73",
+                  "end_S": "2.92",
+                  "start_FN": "0",
+                  "start_S": "0",
+                  "keyframe": "37",
+                  "id": "1"
+                },
+                {
+                  "end_FN": "116",
+                  "end_S": "4.64",
+                  "start_FN": "74",
+                  "start_S": "2.96",
+                  "keyframe": "95",
+                  "id": "2"
+                }
+           ]
+}
+```
 
 ### ASR
 
