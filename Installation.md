@@ -78,6 +78,8 @@ Text processing and cross-layer integration are implemented as UIMA components. 
 1. generate `.jar` for all components by running `mvn clean package` from the `uima-pipelines` root directory.
 2. launch each pipeline by running `java -jar <pipeline_name>/target/<pipeline_name>-with-dependencies.jar`
 
+Pipelines that work on Twitter data (which feeds into the system continuously) are currently run as cron jobs. Other pipelines need to be run on demand when new data becomes available.
+
 ### Indexing
 
 #### Preparation
@@ -101,4 +103,4 @@ Text processing and cross-layer integration are implemented as UIMA components. 
 
 The EUMSSI platform does not yet have a unified way to deploy, monitor and restart components (either for initial deployment or in case of failures).
 
-We are currently investigating possible approaches, in particular using `systemd` to register components as services that get started and monitored automatically (or `upstart` if `systemd` does not become easily available on Ubuntu in the near future). Use of [Docker](https://www.docker.com/) to package components with their dependencies is also being considered.
+We are currently investigating possible approaches, in particular using `systemd` to register components as services that get started and monitored automatically. Use of [Docker](https://www.docker.com/) to package components with their dependencies is also being considered.
