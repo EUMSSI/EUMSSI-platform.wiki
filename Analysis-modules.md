@@ -249,3 +249,9 @@ Field "dbpedia_uri" is inherited from text analysis of NEL.
 
 
 ## UIMA pipelines
+
+UIMA pipelines for a variety of tasks are defined in https://github.com/EUMSSI/EUMSSI-UIMA-pipelines
+
+This includes named entitity recognition and linking, polarity detection, speech recognition correction and cleanup, various segmentation methods, quote extraction and indexing, and many more.
+
+All UIMA pipelines (and their components) use a common type system, defined in https://github.com/EUMSSI/EUMSSI-UIMA-TS, for project specific annotations, while leveraging DKpro's type system (https://dkpro.github.io/dkpro-core/releases/1.7.0/typesystem/), which is gathering strong support in the UIMA community as a common basis for analysis engines from different institutions (and possible future "official" endorsement), for all "standard" NLP task.
