@@ -55,7 +55,7 @@ deprecated:
 
 ### Preprocess
 
-Preprocessing components are in charge of converting the source metadata from different sources to the unified EUMSSI metadata format (see [Metadata]). These components, usually written in Python, query the DB for new content given a specific source format (e.g. `twitter-api-v1.1`) and create a `meta.source` field with the converted metadata. Additionally they can set appropriate flags in the `processing.available_data` section of the document.
+Preprocessing components are in charge of converting the source metadata from different sources to the unified EUMSSI metadata format (see [[Metadata]]). These components, usually written in Python, query the DB for new content given a specific source format (e.g. `twitter-api-v1.1`) and create a `meta.source` field with the converted metadata. Additionally they can set appropriate flags in the `processing.available_data` section of the document.
 
 All preprocessing components run continuously, sleeping for some time when no more documents are available for conversion to avoid overloading the DB with queries. Deployment is similar to the continuously running crawlers, and detailed instructions can be found in each component's `README.md`.
 
