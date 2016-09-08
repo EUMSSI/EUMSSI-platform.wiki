@@ -1,4 +1,4 @@
-* # Analysis modules and result formats
+# Analysis modules and result formats
 
 In addition to the [[Metadata]] formats exposed to the demonstrators and end user applications, the system internally stores analysis results in (sometimes more complete) "native" formats for each analysis type. These results can be found in MongoDB under `processing.results.<queue_name>` and are used internally for further processing and to generate the final output in `meta.extracted.*`.
 
