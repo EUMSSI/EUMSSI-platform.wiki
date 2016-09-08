@@ -34,9 +34,9 @@ Crawlers make external data sources available to the platform. Some crawler comp
 
 The following crawlers are currently integrated in the EUMSSI platform:
 * twitter (Twitter streaming client)
-* Deutsche Welle (API client for DW content)
+* Deutsche Welle (API client for DW content, articles, videos, and audio)
 * News (crawler for a variety of newspapers, e.g. El Pais, Die Zeit, Le Monde, The Guardian, ...)
-* Youtube (crawler for Youtube content, by keywords and specific channels)
+* Youtube (crawler for Youtube content (including comments), by keywords and specific channels)
 
 ## Preprocess
 
