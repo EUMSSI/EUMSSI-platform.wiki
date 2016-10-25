@@ -27,7 +27,7 @@ execute run.sh script. Currently the python crawler Pycrawler.py is using Youtub
 apikey="AIzaSyB9w6XgZjwAdkTD3OBlOBUn-2OrStM-WUw"
 
 ## Wikipedia Events crawlers:
-fetches events from wikiTimes to mongodb, using wikitimes apis https://github.com/EUMSSI/EUMSSI-platform/blob/master/crawlers/wikipedia-event/ wikipedia-event-crawler.py
+fetches events from wikiTimes to mongodb, using wikitimes apis https://github.com/EUMSSI/EUMSSI-platform/blob/master/crawlers/wikipedia-event/wikipedia-event-crawler.py
 
 ### How to run: 
 execute run.sh script.
