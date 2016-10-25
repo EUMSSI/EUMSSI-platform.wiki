@@ -38,14 +38,6 @@ The following crawlers are currently integrated in the EUMSSI platform:
 * News (crawler for a variety of newspapers, e.g. El Pais, Die Zeit, Le Monde, The Guardian, ...)
 * Youtube (crawler for Youtube content (including comments), by keywords and specific channels)
 
-## Crawlers' Extension
-
-* On all crawlers: the duplicate checks have been applied to check whether the document is already stored in MongoDB. The criteria for duplication checking was based on (1) the web URLs and (2) the publication date.
-
-* On news crawler: there was the problem with the missing content of the documents. This due to mostly the network error when the crawler failed to access the URLs at the particular moments. I implemented a cron job that checks for the missing content URLs and re-crawled those  offline every day at 1:30am. The cron job should be finished in about 30 mins. 
-
-* On the existing duplicate documents in MongoDB. we were testing some alternative methods for having a lightweight and fast removing approach since the proportion of duplication in the DB was large. And we have used the aggregation framework to remove the duplications. The duplication checking was again based on (1) the web URLs and (2) the publication date. 
-
 ## Preprocess
 
 Preprocessing takes original metadata from the different sources and transforms it into a unified representation with a common metadata vocabulary. All preprocessors share a common core, represented by the EumssiConverter class, so that each converter only needs to define the needed field mappings and possible transformations to be applied to the data (such as date or language code normalization).
