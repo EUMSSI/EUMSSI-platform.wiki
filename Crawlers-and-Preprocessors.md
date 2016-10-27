@@ -23,8 +23,7 @@ The code can be found in News-import/EumssiRSSCollector folder (Java Maven-based
 The code can be found in Youtube-Video/ycrawler/src/de/l3s/eumssi/Youtube. It fetches videos and meta data, comments and stores them in Mongodb. It uses Youtube provided API.
 
 ### How to run: 
-execute run.sh script. Currently the python crawler Pycrawler.py is using Youtube key:
-apikey="AIzaSyB9w6XgZjwAdkTD3OBlOBUn-2OrStM-WUw"
+execute run.sh script. The python crawler is Pycrawler.py.
 
 ## Wikipedia Events crawlers:
 fetches events from wikiTimes to mongodb, using wikitimes apis https://github.com/EUMSSI/EUMSSI-platform/blob/master/crawlers/wikipedia-event/wikipedia-event-crawler.py
